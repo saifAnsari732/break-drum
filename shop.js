@@ -80,13 +80,13 @@ function render() {
       </div>
       <div class="account-content">
         <h2>${signup ? 'Sign up' : 'Login'}</h2>
-        <p class="account-status" id="account-status">Account access is currently unavailable. You can continue shopping and check out as a guest.</p>
+        <p class="account-status" id="account-status">Sign in to see your orders, or continue shopping as a guest.</p>
         <form class="account-form" aria-describedby="account-status">
-          <fieldset disabled>
-            ${signup ? '<label>Full name <input autocomplete="name" type="text"></label>' : ''}
-            <label>Email address <input autocomplete="email" type="email"></label>
-            <label>Password <input autocomplete="${signup ? 'new-password' : 'current-password'}" type="password"></label>
-            <button class="button button-orange" type="button">${signup ? 'Create account' : 'Sign in'}</button>
+          <fieldset>
+            ${signup ? '<label>Full name <input name="name" autocomplete="name" type="text" maxlength="100" required></label>' : ''}
+            <label>Email address <input name="email" autocomplete="email" type="email" required></label>
+            <label>Password <input name="password" minlength="8" maxlength="128" required autocomplete="${signup ? 'new-password' : 'current-password'}" type="password"></label>
+            <button class="button button-orange" type="submit">${signup ? 'Create account' : 'Sign in'}</button>
           </fieldset>
         </form>
         <p>${signup ? 'Already have an account?' : 'New to Jyoti Enterprises?'} <a class="under-link" href="shop.html?view=${signup ? 'login' : 'signup'}">${signup ? 'Login' : 'Sign up'}</a></p>
@@ -110,10 +110,10 @@ function render() {
         </aside>
       </div>`;
     } else {
-      page.innerHTML = `<h1>Checkout</h1><p>Review your cart and open your order message in WhatsApp. Jyoti Enterprises will confirm pricing and availability directly.</p>
+      page.innerHTML = `<h1>Checkout</h1><p>Review your cart and submit your order. Jyoti Enterprises will confirm pricing and availability directly.</p>
       <div class="cart-list">${rows}</div><form id="checkout-form"><label>Name <input name="name" autocomplete="name" required maxlength="100"></label>
       <label>Mobile number <input name="mobile" type="tel" autocomplete="tel" required pattern="[+0-9 ()-]{7,20}"></label><label>Email <input name="email" type="email" autocomplete="email" required></label><label>Company (optional) <input name="company" autocomplete="organization" maxlength="120"></label><label>Delivery address <textarea name="address" autocomplete="street-address" required maxlength="400"></textarea></label><p>Total amount: pending price confirmation.</p>
-      <label>Order notes <textarea name="notes" maxlength="500"></textarea></label><button class="button button-orange">Continue to WhatsApp</button></form>`;
+      <label>Order notes <textarea name="notes" maxlength="500"></textarea></label><button class="button button-orange">Place order</button><p class="checkout-feedback" role="status"></p></form>`;
     }
     return;
   }
@@ -148,17 +148,12 @@ document.addEventListener('submit', (event) => {
     setQuantity(id, (cart[id] || 0) + Number(new FormData(form).get('quantity')));
     if (event.submitter?.value === 'now') location.href = 'shop.html?view=checkout';
     else form.querySelector('button').textContent = 'Added to cart';
-  } else if (form.id === 'checkout-form') {
-    event.preventDefault();
-    const fields = new FormData(form);
-    const items = Object.entries(cart).map(([id, qty]) => `• ${qty} × ${productById.get(id).name}`);
-    const message = ['Hello Jyoti Enterprises, I would like to place an order.', '', ...items, '', 'Name: ' + fields.get('name'), 'Mobile: ' + fields.get('mobile'), 'Email: ' + fields.get('email'), 'Company: ' + fields.get('company'), 'Delivery address: ' + fields.get('address'), 'Notes: ' + fields.get('notes')].join('\n');
-    location.href = 'https://wa.me/918510961994?text=' + encodeURIComponent(message);
   }
 });
 
 updateCount();
 render();
+
 
 
 
