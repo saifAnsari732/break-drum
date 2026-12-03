@@ -1,0 +1,6 @@
+/outputs/
+/.sites-checkout/
+/.sites-checkout-*/
+
+/dist/
+/.openai/
