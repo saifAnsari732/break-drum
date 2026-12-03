@@ -17,10 +17,22 @@
   <header class="site-header">
     <div class="wrap nav-wrap">
       <a class="brand" href="#home" aria-label="Jyoti Enterprises home"><img src="assets/jyoti-logo.jpg" alt=""><span>JYOTI <b>ENTERPRISES</b></span></a>
-      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span></button>
-      <nav id="primary-nav" class="nav-links" aria-label="Main navigation"><a href="#home">Home</a><a href="shop.html?view=about">About Us</a><a href="shop.html?view=catalog">Products</a><a href="shop.html?view=manufacturing">Manufacturing</a><a href="shop.html?view=contact">Contact Us</a><a class="account-link" href="shop.html?view=login">Account</a><a class="header-search" href="shop.html?view=catalog#catalog-query" aria-label="Search products">&#9906;</a><a class="nav-cta cart-link" href="shop.html?view=cart">Cart <span data-cart-count>0</span></a>
-      <a class="header-whatsapp" href="https://wa.me/918510961994">WhatsApp</a></nav>
-    </div>
+<button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span></button>
+      <nav id="primary-nav" class="nav-links" aria-label="Main navigation">
+        <div class="header-links">
+          <a href="#home" aria-current="page">Home</a>
+          <a href="shop.html?view=catalog">Products</a>
+          <a href="shop.html?view=manufacturing">Manufacturing</a>
+          <a href="shop.html?view=about">About Us</a>
+          <a href="shop.html?view=contact">Contact</a>
+        </div>
+        <div class="header-actions">
+          <a class="header-whatsapp" href="https://wa.me/918510961994">WhatsApp</a>
+          <a class="account-link" href="shop.html?view=login">Account</a>
+          <a class="cart-link" href="shop.html?view=cart">Cart <span data-cart-count>0</span></a>
+        </div>
+      </nav>
+</div>
   </header>
   <main>
     <section class="hero" id="home">
@@ -191,6 +203,8 @@
   <script src="script.js"></script><script src="products.js"></script><script src="industrial.js"></script><script src="shop.js"></script>
 </body>
 </html>
+
+
 
 
 

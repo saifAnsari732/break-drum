@@ -16,5 +16,7 @@ navigation.querySelectorAll('a').forEach((link) => {
   });
 });
 
-document.querySelector('#year').textContent = new Date().getFullYear();
+const footerYear = document.querySelector('#year');
+if (footerYear) footerYear.textContent = new Date().getFullYear();
+
 
